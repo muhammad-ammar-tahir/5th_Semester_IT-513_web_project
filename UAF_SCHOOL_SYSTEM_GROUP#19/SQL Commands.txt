@@ -1,0 +1,79 @@
+Create admissions Table:
+
+
+CREATE TABLE admissions (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(50) NOT NULL,
+    password VARCHAR(255) DEFAULT NULL,
+    student_name VARCHAR(50) NOT NULL,
+    father_name VARCHAR(50) NOT NULL,
+    age INT(11) NOT NULL,
+    b_form VARCHAR(13) NOT NULL,
+    contact_number VARCHAR(50) NOT NULL,
+    gender TEXT NOT NULL,
+    class TEXT NOT NULL,
+    date_of_birth TEXT NOT NULL,
+    address TEXT NOT NULL,
+    user_id INT(11) DEFAULT NULL,
+    status ENUM('Pending','Approved','Rejected') DEFAULT 'Pending',
+
+    PRIMARY KEY (id),
+    UNIQUE KEY email_unique (email),
+    UNIQUE KEY bform_unique (b_form)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+ALTER TABLE admissions
+ADD COLUMN received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+_________________________________________________________________________________________________
+
+
+Create contact Table:
+
+
+CREATE TABLE contact (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(50) NOT NULL,
+    subject TEXT NOT NULL,
+    message TEXT NOT NULL,
+    status ENUM('Unread', 'Read') DEFAULT 'Unread',
+
+    PRIMARY KEY (id)
+) ENGINE=InnoDB 
+  DEFAULT CHARSET=utf8mb4 
+  COLLATE=utf8mb4_general_ci;
+
+
+ALTER TABLE contact
+ADD COLUMN received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+
+___________________________________________________________________________________________________
+
+Create Admin Table:
+
+
+CREATE TABLE admin (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    name VARCHAR(100) DEFAULT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-------------------------------------------------------------------------
+
+INSERT INTO admin (name, email, password)
+VALUES (
+    'M AMMAR TAHIR',
+    'admin123@gmail.com',
+    '$2y$10$QmsF2OB1aaiqx/eHh8uStuhQDU36fk5I2SGvhLIcPnXL11WxXHqXC'
+);
+
+# password: admin123
+
+_______________________________________________________________________________________________________
